@@ -1,0 +1,344 @@
+:root {
+  --bg: #f4efea;
+  --text: #34373d;
+  --muted: #8b8d90;
+  --panel: #f8f8f6;
+  --line: #3d3f45;
+  --line-soft: #d7d2cb;
+  --accent: #66b7f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: radial-gradient(circle at 5% 8%, #faf8f5 0%, var(--bg) 62%);
+  color: var(--text);
+  padding: 2.2rem 2rem 1.2rem;
+}
+
+.topbar {
+  width: min(1100px, 100%);
+  margin: 0 auto 2rem;
+}
+
+.brand {
+  display: inline-block;
+  font-family: 'Chivo Mono', monospace;
+  font-size: clamp(2rem, 3.6vw, 3.3rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.main-grid {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.intro h1 {
+  margin: 2.2rem 0 0.4rem;
+  max-width: 16ch;
+  font-family: 'Chivo Mono', monospace;
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  letter-spacing: 0.01em;
+  line-height: 0.98;
+}
+
+.accent {
+  color: var(--accent);
+  font-family: 'Chivo Mono', monospace;
+  letter-spacing: 0.2em;
+  margin: 0 0 1.8rem;
+}
+
+.steps {
+  border-top: 1px solid var(--line-soft);
+  padding-top: 1.5rem;
+  display: grid;
+  gap: 1.2rem;
+}
+
+.steps article {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.steps span {
+  font-family: 'Chivo Mono', monospace;
+  color: var(--accent);
+  border: 1px solid var(--line-soft);
+  border-radius: 0.35rem;
+  min-width: 2.3rem;
+  text-align: center;
+  padding: 0.15rem 0.3rem;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.steps h2 {
+  margin: 0.1rem 0 0.15rem;
+  font-size: 1.9rem;
+  letter-spacing: 0.02em;
+  font-family: 'Chivo Mono', monospace;
+}
+
+.steps p {
+  margin: 0;
+  color: #6e7278;
+  font-weight: 500;
+}
+
+.calculator-card {
+  background: var(--panel);
+  border: 2px solid #64666a;
+  border-radius: 0.65rem;
+  padding: 1.7rem;
+  box-shadow: 0 6px 0 #66676a;
+}
+
+.section-label {
+  font-size: 0.92rem;
+  letter-spacing: 0.17em;
+  color: #b2b0af;
+  border-bottom: 1px solid #e3e0dc;
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.9rem;
+  font-family: 'Chivo Mono', monospace;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem 0.9rem;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+}
+
+input,
+select,
+.fuel-type-row button {
+  width: 100%;
+  border: 2px solid var(--line);
+  border-radius: 0.27rem;
+  background: #fff;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 1.8rem;
+  color: var(--text);
+  padding: 0.65rem 0.7rem;
+}
+
+select {
+  font-size: 1.55rem;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #555 50%), linear-gradient(135deg, #555 50%, transparent 50%);
+  background-position: calc(100% - 22px) calc(1.35em), calc(100% - 15px) calc(1.35em);
+  background-size: 7px 7px, 7px 7px;
+  background-repeat: no-repeat;
+  padding-right: 2.4rem;
+}
+
+.fuel-type-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.fuel-type-row button {
+  font-size: 1.1rem;
+  background: #fff;
+  border-right-width: 0;
+}
+
+.fuel-type-row button:last-child {
+  border-right-width: 2px;
+}
+
+.fuel-type-row button.active {
+  background: var(--accent);
+}
+
+.config-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.checkbox-line {
+  align-items: center;
+  grid-auto-flow: column;
+  justify-content: flex-start;
+  gap: 0.6rem;
+}
+
+.checkbox-line input {
+  width: 1.35rem;
+  height: 1.35rem;
+  accent-color: #2f3135;
+}
+
+.calculate-btn {
+  width: 100%;
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+  padding: 1rem 1rem;
+  border: 2px solid var(--line);
+  border-radius: 0.3rem;
+  background: var(--accent);
+  font-family: 'Chivo Mono', monospace;
+  font-weight: 700;
+  box-shadow: 4px 4px 0 #5a5c61;
+}
+
+.reset-btn {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  margin: 0.8rem 0 0.4rem;
+  color: #8d8f94;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+}
+
+.error-text {
+  color: #ab3737;
+  margin: 0.2rem 0 1rem;
+  font-weight: 600;
+}
+
+.results {
+  border-top: 1px solid #dedad4;
+  padding-top: 1rem;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.totals p {
+  margin: 0;
+  color: #8d9095;
+  font-size: 1.03rem;
+  letter-spacing: 0.09em;
+  font-family: 'Chivo Mono', monospace;
+}
+
+.totals strong {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: 'Chivo Mono', monospace;
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+}
+
+.pay-highlight strong {
+  color: var(--accent);
+  text-shadow: 1px 1px 0 #2c2d31, -1px -1px 0 #2c2d31, 1px -1px 0 #2c2d31;
+}
+
+.summary-box {
+  border: 1px solid #8a8d91;
+  border-radius: 0.3rem;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+  color: #666a6f;
+}
+
+.summary-box p {
+  margin: 0.2rem 0;
+}
+
+.split-note {
+  grid-column: 1 / -1;
+  border-top: 1px solid #ddd8d1;
+  margin-top: 0.5rem;
+  padding-top: 0.7rem;
+  font-style: italic;
+}
+
+.copy-btn {
+  border: 0;
+  background: transparent;
+  font-family: 'Chivo Mono', monospace;
+  letter-spacing: 0.08em;
+  color: #54575d;
+  font-size: 1.35rem;
+}
+
+.copy-btn span {
+  color: #217a3d;
+}
+
+.copy-btn:disabled {
+  opacity: 0.5;
+}
+
+.footer-note {
+  width: min(1100px, 100%);
+  margin: 2.2rem auto 0;
+  border-top: 1px solid #ddd8d0;
+  padding-top: 0.9rem;
+  color: #7d8188;
+  font-family: 'Chivo Mono', monospace;
+}
+
+@media (max-width: 1024px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .intro h1 {
+    margin-top: 0.6rem;
+    max-width: 22ch;
+  }
+}
+
+@media (max-width: 700px) {
+  .app-shell {
+    padding: 1rem 0.8rem;
+  }
+
+  .brand {
+    font-size: 2rem;
+  }
+
+  .field-grid,
+  .config-row,
+  .summary-box,
+  .totals {
+    grid-template-columns: 1fr;
+  }
+
+  input,
+  select {
+    font-size: 1.35rem;
+  }
+
+  .calculate-btn {
+    font-size: 1.5rem;
+  }
+
+  .steps h2 {
+    font-size: 1.25rem;
+  }
+}
